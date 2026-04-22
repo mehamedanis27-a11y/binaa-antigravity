@@ -1,0 +1,500 @@
+/* ============================================================
+   BINAA — Stitch Design System (Tailwind v4 CSS-first)
+   Material Design 3 inspired · Light theme · Algerian construction
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ── Stitch M3 Design Tokens ── */
+@theme {
+  /* Primary palette — deep navy */
+  --color-primary: #002645;
+  --color-primary-container: #1a3c5e;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #87a7ce;
+  --color-primary-fixed: #d1e4ff;
+  --color-primary-fixed-dim: #a9c9f2;
+
+  /* Secondary palette — burnt orange CTA */
+  --color-secondary: #a83900;
+  --color-secondary-container: #fc7138;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #5f1c00;
+
+  /* Tertiary palette — deep green */
+  --color-tertiary: #002c15;
+  --color-tertiary-container: #004424;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #66b481;
+  --color-tertiary-fixed: #a3f4bc;
+
+  /* Surface palette */
+  --color-surface: #fdf9f4;
+  --color-surface-dim: #ddd9d5;
+  --color-surface-bright: #fdf9f4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f3ee;
+  --color-surface-container: #f1ede8;
+  --color-surface-container-high: #ebe8e3;
+  --color-surface-container-highest: #e6e2dd;
+
+  /* On-surface */
+  --color-on-surface: #1c1c19;
+  --color-on-surface-variant: #43474e;
+  --color-on-background: #1c1c19;
+
+  /* Outline */
+  --color-outline: #73777f;
+  --color-outline-variant: #c3c6cf;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  /* Inverse */
+  --color-inverse-surface: #31302d;
+  --color-inverse-on-surface: #f4f0eb;
+  --color-inverse-primary: #a9c9f2;
+
+  /* Fonts */
+  --font-family-headline: 'Manrope', sans-serif;
+  --font-family-body: 'Manrope', sans-serif;
+  --font-family-label: 'Plus Jakarta Sans', sans-serif;
+
+  /* Border Radius */
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ── Base Styles ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family-label);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-headline);
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Material Symbols ── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  font-size: 24px;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ── Utility Classes ── */
+.progress-glow {
+  box-shadow: 0 0 12px rgba(168, 57, 0, 0.3);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, #a83900 0%, #fc7138 100%);
+}
+
+.glass-nav {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.asymmetric-shadow {
+  box-shadow: 0px 12px 32px rgba(26, 60, 94, 0.06);
+}
+
+/* ── Step Animations ── */
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step-in {
+  animation: stepIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.animate-error-shake {
+  animation: errorShake 0.3s ease;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(168, 57, 0, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(168, 57, 0, 0); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* ── Status Overlay ── */
+.status-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(253, 249, 244, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Spinner */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-surface-container-high);
+  border-top-color: var(--color-secondary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* ── Input number spinner hide ── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ============================================================
+   M5: Plan Viewer — 2D Floor Plan Visualization (Light Theme)
+   ============================================================ */
+
+.plan-viewer {
+  width: 100%;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ── Summary Header ── */
+.plan-summary {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-summary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-tertiary-container), var(--color-primary));
+}
+
+.plan-title {
+  font-family: var(--font-family-headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--color-primary);
+}
+
+.plan-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.plan-stat {
+  text-align: center;
+  padding: 10px 8px;
+  background: var(--color-surface-container-low);
+  border-radius: 12px;
+  border: 1px solid var(--color-outline-variant);
+}
+
+.plan-stat-value {
+  display: block;
+  font-family: var(--font-family-headline);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 2px;
+}
+
+.plan-stat-label {
+  display: block;
+  font-family: var(--font-family-label);
+  font-size: 0.65rem;
+  color: var(--color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Floor Tabs ── */
+.floor-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.floor-tab {
+  flex: 1;
+  padding: 10px 16px;
+  background: var(--color-surface-container-low);
+  border: 1.5px solid var(--color-outline-variant);
+  border-radius: 12px;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-family-headline);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+  text-align: center;
+}
+
+.floor-tab:hover {
+  background: var(--color-surface-container);
+  border-color: var(--color-outline);
+}
+
+.floor-tab.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 38, 69, 0.2);
+}
+
+/* ── Canvas Container ── */
+.plan-canvas-container {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.plan-canvas-container canvas {
+  display: block;
+  width: 100%;
+}
+
+/* ── Room List ── */
+.room-list {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.room-list-title {
+  font-family: var(--font-family-headline);
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+}
+
+.room-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-surface-container-high);
+}
+
+.room-list-item:last-child {
+  border-bottom: none;
+}
+
+.room-list-total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 2px solid var(--color-surface-container-high);
+  border-bottom: none;
+}
+
+.room-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.room-list-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-list-name {
+  font-family: var(--font-family-label);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-on-surface);
+}
+
+.room-list-zone {
+  font-family: var(--font-family-label);
+  font-size: 0.7rem;
+  color: var(--color-on-surface-variant);
+}
+
+.room-list-area {
+  font-family: var(--font-family-headline);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── Zone Legend ── */
+.zone-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend-label {
+  font-family: var(--font-family-label);
+  font-size: 0.7rem;
+  color: var(--color-on-surface-variant);
+}
+
+/* ── Warnings ── */
+.plan-warnings {
+  margin-bottom: 16px;
+}
+
+.plan-warning {
+  padding: 12px 16px;
+  background: rgba(168, 57, 0, 0.06);
+  border: 1px solid rgba(168, 57, 0, 0.2);
+  border-radius: 12px;
+  color: var(--color-secondary);
+  font-family: var(--font-family-label);
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+/* ── Responsive: Plan Viewer ── */
+@media (max-width: 480px) {
+  .plan-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .plan-summary {
+    padding: 16px;
+  }
+
+  .room-list {
+    padding: 14px;
+  }
+
+  .zone-legend {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+}
